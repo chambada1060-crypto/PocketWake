@@ -1,6 +1,6 @@
 # Pocket Wake · 내 PC 켜기
 
-Android 10 이상에서 집에 둔 휴대폰을 통해 PC에 Wake-on-LAN 신호를 보내는 앱입니다. 이 저장소에는 배포용 설치 파일과 버전 정보를 제공합니다.
+Android 10 이상에서 집에 둔 휴대폰을 통해 PC를 깨우고, 선택한 Windows PC에 별도로 정상 종료를 요청할 수 있습니다. 이 저장소에는 배포용 설치 파일과 버전 정보를 제공합니다.
 
 [최신 버전 받기](https://github.com/chambada1060-crypto/PocketWake/releases/latest) · [변경 내역](CHANGELOG.md) · [버전 정보](latest.json)
 
@@ -16,8 +16,15 @@ Android 10 이상에서 집에 둔 휴대폰을 통해 PC에 Wake-on-LAN 신호�
 
 집에 둔 폰을 처음 설정할 때 기본 PC의 유선 MAC 주소와 집 네트워크를 입력합니다. 휴대폰에서 QR 또는 연결 코드로 페어링합니다. 추가 PC는 휴대폰에서 주소를 입력하세요. S22의 별도 등록 확인 기능은 호환 수신기가 있을 때만 사용합니다.
 
+## 선택 기능 · 정상 종료
+
+1. 종료를 요청할 Windows PC에 [종료 도우미 1.2.0](https://github.com/chambada1060-crypto/PocketWake/releases/download/v1.2.0/PocketWake-PC-1.2.0.exe)을 저장한 뒤 로그인한 사용자로 실행합니다. Windows 64비트와 .NET Framework 4.8을 권장합니다.
+2. PC에서 **연결 QR 보기**를 누릅니다. 휴대폰에서 해당 PC의 **종료 연결**을 선택하고 QR을 스캔한 뒤 PC 이름을 확인합니다. 직접 입력은 PWO1으로 시작하는 코드를 사용합니다.
+3. 기본 시험 모드에서 예약과 취소를 확인하세요. PC 도우미에서 **실제 종료 허용**을 선택하면 이후 실행에도 유지됩니다. 종료까지 60초 동안 PC나 휴대폰에서 취소할 수 있습니다. OBS 실행 중에는 요청을 차단합니다. 저장하지 않은 문서 등으로 Windows가 종료를 보류할 수 있습니다.
+4. PC 도우미는 창을 닫으면 알림 영역에서 대기합니다. 로그아웃이나 재시작 후 직접 다시 실행해야 합니다. 켜기 기능만 쓴다면 도우미는 필요하지 않습니다.
+
 ## 개인정보 및 외부 서비스
 
-연결 코드는 PC를 켤 수 있는 비밀 정보입니다. 촬영하거나 공개하지 마세요. ntfy.sh가 인터넷으로 요청과 응답을 중계합니다. 추가 PC의 MAC 주소는 암호화됩니다. 사용 기기의 IP 및 전송 시각 등의 메타데이터는 중계 제공자가 볼 수 있습니다. 업데이트를 확인할 때는 GitHub에 최신 공개 릴리스 정보를 요청합니다.
+켜기와 종료의 연결 코드는 별개입니다. 종료 QR이나 코드를 아는 사람은 PC 종료 요청을 보낼 수 있습니다. 분실 시 PC 도우미에서 연결 코드를 교체하세요. 촬영하거나 공개하지 마세요. ntfy.sh가 인터넷으로 요청과 응답을 중계합니다. 추가 PC의 MAC 주소는 암호화됩니다. 사용 기기의 IP 및 전송 시각 등의 메타데이터는 중계 제공자가 볼 수 있습니다. 업데이트를 확인할 때는 GitHub에 최신 공개 릴리스 정보를 요청합니다.
 
-QR 코드 처리에는 [ZXing Core](https://github.com/zxing/zxing) 3.5.3을 사용합니다. [Apache License 2.0](LICENSE-ZXing.txt)
+QR 코드 처리에는 [ZXing Core](https://github.com/zxing/zxing) 3.5.3을 사용합니다. [Apache License 2.0](LICENSE-ZXing.txt). PC 도우미는 QRCoder 1.6.0을 사용합니다. [MIT 라이선스](LICENSE-QRCoder.txt)
